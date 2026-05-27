@@ -1,0 +1,15 @@
+target/
+.tools/
+.playwright-cli/
+output/
+
+*.log
+*.pid
+*.tmp
+*.bak
+
+.idea/
+.vscode/
+*.iml
+
+docs/superpowers/

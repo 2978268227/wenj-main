@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>云端文件存储与共享系统</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="app-header">
+    <div>
+        <h1>云端文件存储与共享系统</h1>
+        <p>本地磁盘存储，在线上传下载，链接分享，管理员管控。</p>
+    </div>
+    <button id="logoutBtn" class="ghost hidden" type="button">退出</button>
+</header>
+
+<main class="app-shell">
+    <section id="authView" class="panel auth-panel">
+        <div class="tabs" role="tablist" aria-label="账号操作">
+            <button class="tab active" id="loginTab" type="button">登录</button>
+            <button class="tab" id="registerTab" type="button">注册</button>
+        </div>
+        <form id="authForm" class="form-grid">
+            <label>
+                账号
+                <input id="username" name="username" autocomplete="username" required>
+            </label>
+            <label>
+                密码
+                <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6">
+            </label>
+            <label id="nicknameField" class="hidden">
+                昵称
+                <input id="nickname" name="nickname" autocomplete="nickname">
+            </label>
+            <label id="roleField" class="hidden">
+                角色
+                <select id="role" name="role">
+                    <option value="USER">普通用户</option>
+                    <option value="ADMIN">管理员</option>
+                </select>
+            </label>
+            <button id="authSubmit" class="primary" type="submit">登录</button>
+        </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+        <aside class="panel sidebar">
+            <div class="user-block">
+                <span class="label">当前用户</span>
+                <strong id="currentUser">-</strong>
+                <span id="currentRole" class="badge">USER</span>
+            </div>
+            <form id="profileForm" class="compact-form">
+                <label>
+                    修改昵称
+                    <input id="profileNickname" required>
+                </label>
+                <button class="secondary" type="submit">保存</button>
+            </form>
+            <form id="folderForm" class="compact-form">
+                <label>
+                    新建文件夹
+                    <input id="folderName" placeholder="例如：资料" required>
+                </label>
+                <button class="secondary" type="submit">创建</button>
+            </form>
+        </aside>
+
+        <section class="panel content-panel">
+            <div class="toolbar">
+                <form id="uploadForm" class="upload-form">
+                    <input id="fileInput" type="file" required>
+                    <button class="primary" type="submit">上传</button>
+                </form>
+                <button id="rootBtn" class="ghost" type="button">根目录</button>
+            </div>
+
+            <div class="path-bar">
+                <span>当前目录：</span>
+                <strong id="currentFolderName">根目录</strong>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>名称</th>
+                        <th>类型</th>
+                        <th>大小</th>
+                        <th>时间</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="fileTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel share-panel">
+            <div class="admin-header">
+                <h2>我的分享</h2>
+                <button id="refreshSharesBtn" class="secondary" type="button">刷新</button>
+            </div>
+            <ul id="shareList" class="plain-list"></ul>
+        </section>
+
+        <section id="adminPanel" class="panel admin-panel hidden">
+            <div class="admin-header">
+                <h2>后台管理</h2>
+                <button id="refreshAdminBtn" class="secondary" type="button">刷新</button>
+            </div>
+            <div id="storageStats" class="stats"></div>
+            <div class="admin-grid">
+                <div>
+                    <h3>用户列表</h3>
+                    <ul id="adminUsers" class="plain-list"></ul>
+                </div>
+                <div>
+                    <h3>全站文件</h3>
+                    <ul id="adminFiles" class="plain-list"></ul>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<dialog id="shareDialog">
+    <form method="dialog" id="shareForm" class="dialog-body">
+        <h2>创建分享</h2>
+        <input id="shareFileId" type="hidden">
+        <label>
+            提取码
+            <input id="shareCode" required maxlength="32" placeholder="例如：2468">
+        </label>
+        <label>
+            有效期
+            <input id="shareExpire" type="datetime-local" required>
+        </label>
+        <div id="shareResult" class="share-result"></div>
+        <div class="dialog-actions">
+            <button class="ghost" value="cancel" type="button" id="shareCancelBtn">关闭</button>
+            <button class="primary" value="default" type="submit">生成</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
